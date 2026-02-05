@@ -1,0 +1,373 @@
+/*
+Theme Name: XeroTech Pro Parallax
+Theme URI: https://example.com/xerotech-pro
+Author: Xero Tech
+Author URI: https://example.com
+Description: Pro parallax one-page WordPress theme for digital marketing services.
+Version: 1.1.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+Text Domain: xerotech-pro
+*/
+
+:root {
+  --bg-dark: #05070f;
+  --bg-card: rgba(12, 18, 34, 0.7);
+  --primary: #4dd0ff;
+  --secondary: #8d5bff;
+  --accent: #39f5c7;
+  --text: #ebf4ff;
+  --muted: #98a7c4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg-dark);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+}
+
+.parallax-site {
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.parallax-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(77, 208, 255, 0.25), transparent 40%),
+    radial-gradient(circle at 80% 35%, rgba(141, 91, 255, 0.2), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(57, 245, 199, 0.16), transparent 35%);
+  transform: translateZ(0);
+}
+
+.top-nav {
+  position: sticky;
+  top: 0.8rem;
+  margin: 0.8rem 4vw 0;
+  padding: 0.85rem 1rem;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.section {
+  min-height: 90vh;
+  padding: 4.7rem 7vw;
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.parallax-orb {
+  position: absolute;
+  width: min(46vw, 430px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-left {
+  top: 90px;
+  left: -120px;
+}
+
+.orb-right {
+  top: 460px;
+  right: -140px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.hero-figure {
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.hero-figure img {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+}
+
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(77, 208, 255, 0.14);
+  border: 1px solid rgba(77, 208, 255, 0.4);
+  color: var(--primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.14;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.8vw, 4rem);
+  max-width: 18ch;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 3vw, 2.7rem);
+}
+
+h3 {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+p {
+  max-width: 780px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.glass {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+}
+
+.btn {
+  padding: 0.88rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--primary), var(--secondary));
+  color: #021022;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.trust-points {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+  color: #bed5f7;
+}
+
+.services-grid,
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.service-card,
+.faq-grid article,
+.seo-checklist {
+  padding: 1.15rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(12px);
+  opacity: 0;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.service-card.revealed,
+.faq-grid article.revealed,
+.seo-checklist.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.metric-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 1rem;
+}
+
+.metric {
+  padding: 1rem;
+  text-align: center;
+}
+
+.metric strong {
+  display: block;
+  font-size: 1.9rem;
+  color: var(--accent);
+}
+
+.seo-checklist ul {
+  margin: 0.7rem 0;
+  padding-left: 1.1rem;
+  color: #c9d9f4;
+  line-height: 1.7;
+}
+
+.floating-popup {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: min(320px, 90vw);
+  padding: 1rem;
+  background: rgba(6, 14, 30, 0.93);
+  border: 1px solid rgba(77, 208, 255, 0.4);
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px);
+  transition: 0.35s ease;
+  z-index: 35;
+}
+
+.floating-popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feather-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.feather-burst::before,
+.feather-burst::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  border: 2px solid rgba(77, 208, 255, 0.45);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.1);
+}
+
+.feather-burst.active::before {
+  animation: featherPulse 0.7s ease-out;
+}
+
+.feather-burst.active::after {
+  animation: featherPulse 0.7s ease-out 0.08s;
+  border-color: rgba(141, 91, 255, 0.5);
+}
+
+@keyframes featherPulse {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(28);
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 4rem 1.3rem;
+    min-height: auto;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .parallax-orb {
+    width: min(62vw, 320px);
+    opacity: 0.45;
+  }
+
+  .orb-left {
+    left: -90px;
+    top: 120px;
+  }
+
+  .orb-right {
+    right: -100px;
+    top: 560px;
+  }
+
+  .top-nav {
+    position: relative;
+    top: 0;
+    margin: 0.7rem 1rem;
+  }
+
+  .nav-links {
+    gap: 0.55rem;
+  }
+}
